@@ -1,0 +1,47 @@
+{
+  "url": "https://example.com/login",
+  "browser": "chromium",
+  "headless": true,
+  "default_timeout_ms": 15000,
+  "retries_per_step": 2,
+  "steps": [
+    {
+      "action": "fill",
+      "name": "Isi username",
+      "selectors": [
+        "input[name='username']",
+        "#username",
+        "input[type='email']"
+      ],
+      "value": "user@example.com"
+    },
+    {
+      "action": "fill",
+      "name": "Isi password",
+      "selectors": [
+        "input[name='password']",
+        "#password",
+        "input[type='password']"
+      ],
+      "value": "super-rahasia"
+    },
+    {
+      "action": "click",
+      "name": "Klik tombol login",
+      "selectors": [
+        "button[type='submit']",
+        "button:has-text('Login')"
+      ]
+    },
+    {
+      "action": "wait",
+      "name": "Tunggu dashboard",
+      "value": 2000
+    },
+    {
+      "action": "screenshot",
+      "name": "Simpan bukti",
+      "value": "artifacts/after-login.png"
+    }
+  ]
+}
